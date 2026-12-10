@@ -24,6 +24,30 @@
           "value": "该猜想确定了移位 Hankel 行列式归一化所得多项式的次数、最高次项系数及两个特殊值。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty determinant is one. Both axes give the normalized polynomial one. The evaluations apply after the rational function is represented by its polynomial.",
+        "correspondence": {
+          "conclusion": "The integer polynomial witness realizes Eq. (2), is monic and has the asserted degree and special values at one and zero.",
+          "correspondence": "The signed power of the indeterminate and the unshifted determinant are nonzero in the fraction field. Cancellation identifies the witness with the unique normalized function.",
+          "definitions": "Equation (1) uses the signed coefficient index −m+i+j, and Eq. (2) fixes both determinant sizes, the sign exponent and the normalizing monomial.",
+          "hypotheses": "The variable is formal and both indices are natural numbers. The unshifted polynomial is nonzero by Eq. (4), as expressly required in the first conjunct.",
+          "reviewer": "site-review-mJdFPE1LuNC0y0LqivdwO5qLNsSFTCw3CQvnwky76wQ",
+          "scope": "The first-row vanishing range, Eq. (2) and the examples support nonnegative m despite the printed sign after Eq. (1). The Appendix separately attributes Eq. (24) to Michael Schlosser.",
+          "source_statement": "The conjecture immediately after Eq. (2) on printed page 1 gives the integrality, monicity, degree and evaluations of the normalized function for all nonnegative pairs."
+        },
+        "dependencies": "The frozen target imports Mathlib determinant, degree and evaluation definitions. Equation (4) establishes the source denominator fact and the pinned TrureTuring proof is referenced through the solution file.",
+        "domains": "The signed index s is integral. The shift magnitudes and sizes are natural numbers, and the row and column indices run from zero through N minus one.",
+        "evidence": {
+          "audit_sha256": "5728136450f63297d730f445fb84b543079a65732f6192a7267a641338ce3f6f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c6e79bd5283e2f1a8eca8d6fb8117cd14d982bdc93457ac39e768028e6bb37f6"
+        },
+        "nonvacuity": "At m = n = 0 the witness is one. The proposition requires an actual polynomial witness and a nonzero unshifted factor for every index pair.",
+        "preparer": "site-publication-fb124522025b6386f78a9b059c32e1e429c04e02",
+        "reviewer": "site-review-mJdFPE1LuNC0y0LqivdwO5qLNsSFTCw3CQvnwky76wQ",
+        "source_sha256": "ffc8b1f30f0d61da35b31fa4ea8a640e65791e3af5b80e46caa5a98ccd7a3ca5",
+        "target_digest": "3761de07dca83e4eb6314b9876f4eee15844559aa4ebf7645082fdbfebc6e8d0"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "fb124522025b6386f78a9b059c32e1e429c04e02",
         "sha256": "ffc8b1f30f0d61da35b31fa4ea8a640e65791e3af5b80e46caa5a98ccd7a3ca5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3761de07dca83e4eb6314b9876f4eee15844559aa4ebf7645082fdbfebc6e8d0"
     }
   }
