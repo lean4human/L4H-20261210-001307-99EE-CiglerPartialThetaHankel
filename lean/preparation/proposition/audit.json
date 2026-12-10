@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At s = 0 and s = 1 the exponent is zero. The first strictly negative index uses the zero branch.",
+      "clause": "coefficient",
+      "conclusion": "The conditional returns precisely the two polynomials in the displayed definition.",
+      "definitions": "For nonnegative s the polynomial is X to the power choose(s,2). For negative s the coefficient is zero.",
+      "dependencies": "The formal variable, natural binomial coefficient and zero polynomial are supplied by Mathlib.",
+      "hypotheses": "The condition 0 ≤ s tests the signed input before converting it to a natural number.",
+      "nonvacuity": "Every integer index belongs to exactly one branch, which defines an actual polynomial.",
+      "quantifiers": "The formula applies to every integer coefficient index s, including negative indices.",
+      "scope_and_credit": "Cigler defines this coefficient sequence just before Eq. (1) on printed page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 0 the product in the empty determinant is one. For 0 < N ≤ m the first row is zero.",
+      "clause": "hankel-determinant",
+      "conclusion": "The determinant of the resulting N by N matrix is the object in Eq. (1).",
+      "definitions": "The signed index is −m+i+j, and the entry is the coefficient polynomial from the preceding definition.",
+      "dependencies": "Matrix.of supplies the finite matrix over integer polynomials, and Matrix.det uses the empty product convention.",
+      "hypotheses": "The shift is placed inside the coefficient index, and the matrix is defined for all sizes N.",
+      "nonvacuity": "The matrix and determinant exist for every size, including sizes at which the determinant vanishes.",
+      "quantifiers": "Both m and N range over the natural numbers. Each matrix index ranges over Fin N.",
+      "scope_and_credit": "Equation (1), the vanishing range and the empty determinant convention come from Cigler’s page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the determinant has a single entry equal to one. At particular values of q a larger determinant may vanish.",
+      "clause": "unshifted-nonvanishing",
+      "conclusion": "The first conjunct asserts nonvanishing and makes the determinant factor in Eq. (2) cancellable.",
+      "definitions": "The denominator determinant has shift zero and size n+1 and lies in the integer polynomial ring.",
+      "dependencies": "Cigler’s Vandermonde evaluation in Eq. (4) at shift zero gives a product of nonzero polynomials.",
+      "hypotheses": "The variable q is formal, so distinct powers of q in the Vandermonde product have nonzero differences.",
+      "nonvacuity": "The nonzero polynomial is asserted as part of the proposition for each index pair.",
+      "quantifiers": "This polynomial is nonzero for every natural n independently of the shift parameter m.",
+      "scope_and_credit": "This is the preliminary denominator fact used in Eq. (2), with its evaluation on printed page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 and n = 1 the monomial exponent vanishes, so this normalizing monomial is one.",
+      "clause": "normalization",
+      "conclusion": "The shifted determinant has size n+m+1. Cancellation in the fraction field identifies the polynomial witness with the quotient.",
+      "definitions": "The sign exponent is choose(m+1,2), and the monomial exponent is m times choose(n,2).",
+      "dependencies": "The integer polynomial ring embeds in its fraction field, the rational function field in q.",
+      "hypotheses": "The unshifted determinant is nonzero by the first conjunct and the signed formal monomial is nonzero.",
+      "nonvacuity": "The nonzero factors make the quotient unique, while the Lean proposition requires an integer polynomial realizing it.",
+      "quantifiers": "For each pair of natural indices the target requires an actual polynomial witness r.",
+      "scope_and_credit": "Cigler fixes the sign, exponents, determinant sizes and unique quotient in Eq. (2) and its following sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero cases remain in scope. When either index is zero the normalized polynomial is one.",
+      "clause": "integrality-and-monicity",
+      "conclusion": "Both polynomial integrality and monicity are proved for the normalized witness by its type and conjunct.",
+      "definitions": "The type ℤ[X] specifies integer coefficients. The Monic predicate requires leading coefficient one.",
+      "dependencies": "The integer polynomial type and Mathlib’s Polynomial.Monic express the two source requirements.",
+      "hypotheses": "The witness is constrained by the cleared identity and the nonzero factor, which fix the same normalized function.",
+      "nonvacuity": "Monicity over the integers ensures that the polynomial has an actual nonzero leading coefficient.",
+      "quantifiers": "The witness is quantified separately for each pair of nonnegative indices m and n.",
+      "scope_and_credit": "Cigler’s conjecture after Eq. (2) asks for both integer coefficients and monicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For either zero index the formula gives zero, the degree of the normalized constant one.",
+      "clause": "degree",
+      "conclusion": "The numerator has the same three factors as the paper. Natural division by two is exact by parity.",
+      "definitions": "For a nonzero polynomial, natDegree gives its ordinary polynomial degree.",
+      "dependencies": "Polynomial.natDegree and natural multiplication and division encode the displayed formula.",
+      "hypotheses": "If either factor m or n is even the product is even. When both are odd n+m+2 is even.",
+      "nonvacuity": "The monicity conjunct ensures that the witness is nonzero and its degree is meaningful.",
+      "quantifiers": "The formula determines the degree of the same witness at every pair of indices.",
+      "scope_and_credit": "The degree formula is the first displayed requirement of Cigler’s conjecture on printed page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n ≥ 1 the unshifted determinant vanishes at q = 1, while the polynomial witness still has a defined value there.",
+      "clause": "value-at-one",
+      "conclusion": "The value produced by evaluating the integer polynomial at one must equal one.",
+      "definitions": "The formal indeterminate is evaluated at the integer one after selecting the polynomial.",
+      "dependencies": "Mathlib Polynomial.eval at the integer one gives this specialization.",
+      "hypotheses": "The cleared identity and the denominator fact select the witness before any evaluation.",
+      "nonvacuity": "The actual polynomial witness allows evaluation even where the quotient expression requires cancellation.",
+      "quantifiers": "The equality is required of the same witness for every pair of nonnegative indices.",
+      "scope_and_credit": "Cigler’s conjecture on printed page 1 specifies the value at one as a separate equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either index is zero then the sign exponent is zero and the required constant coefficient is one.",
+      "clause": "value-at-zero",
+      "conclusion": "The target asserts the constant coefficient is negative one raised to the product m times n.",
+      "definitions": "Evaluation at zero extracts the constant coefficient. The exponent is the product of the natural indices.",
+      "dependencies": "Polynomial.eval at zero and integer exponentiation give the required signed constant coefficient.",
+      "hypotheses": "The normalization identifies the integer polynomial before specializing the variable to zero.",
+      "nonvacuity": "The polynomial can be evaluated when a normalizing factor vanishes at zero.",
+      "quantifiers": "The same universally indexed polynomial witness is evaluated at zero for every pair m and n.",
+      "scope_and_credit": "The last equality in Cigler’s conjecture on printed page 1 specifies the constant coefficient.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c6e79bd5283e2f1a8eca8d6fb8117cd14d982bdc93457ac39e768028e6bb37f6",
+  "repository": "lean4human/L4H-20261210-001307-99EE-CiglerPartialThetaHankel",
+  "reviewer_operation": "site-review-mJdFPE1LuNC0y0LqivdwO5qLNsSFTCw3CQvnwky76wQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the coefficient and empty determinant conventions surrounding Eq. (1), the nonzero unshifted determinant from Eq. (4), the unique normalization in Eq. (2), and every property of the following conjecture. The same witness satisfies all the requirements for each nonnegative pair. The first-row vanishing follows from the determinant definition. The special-case theorems and Schlosser’s Appendix conjecture concern separate source statements.",
+  "source_digest": "ffc8b1f30f0d61da35b31fa4ea8a640e65791e3af5b80e46caa5a98ccd7a3ca5",
+  "target_id": "proposition"
+}
