@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001307-99EE-CiglerPartialThetaHankel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of nonnegative integers $m,n$, the normalized function $r_{m,n}(q)$ belongs to $\\mathbb{Z}[q]$, is monic, and satisfies\n$$\n\\deg r_{m,n}(q)=\\frac{mn(n+m+2)}{2},\\qquad\nr_{m,n}(1)=1,\\qquad r_{m,n}(0)=(-1)^{mn}.\n$$",
+          "title": "Cigler’s conjecture on Hankel determinants of backward shifts of partial theta coefficients",
+          "value": "The conjecture specifies the degree, leading coefficient and two special values of the polynomial obtained by normalizing the shifted Hankel determinant."
+        },
+        "zh": {
+          "statement": "对任意非负整数 $m,n$，归一化后的函数 $r_{m,n}(q)$ 属于 $\\mathbb{Z}[q]$，是首一多项式，并且满足\n$$\n\\deg r_{m,n}(q)=\\frac{mn(n+m+2)}{2},\\qquad\nr_{m,n}(1)=1,\\qquad r_{m,n}(0)=(-1)^{mn}.\n$$",
+          "title": "Cigler 关于部分 theta 函数系数后移的 Hankel 行列式猜想",
+          "value": "该猜想确定了移位 Hankel 行列式归一化所得多项式的次数、最高次项系数及两个特殊值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "§1, p. 1, the Conjecture immediately after Eq. (2). Eqs. (1)–(2) define the determinant and its normalization.",
+        "path": "README.md",
+        "prior_credit": "Cigler posed the general conjecture in §1 and gave formulas for m = 1 and m = 2 in Theorems 1–2. Theorem 3 gives a formula for n = 1. The fixed TrureTuring declaration proves the full conjecture and the nonvanishing of the unshifted determinant.",
+        "revision": "fb124522025b6386f78a9b059c32e1e429c04e02",
+        "sha256": "ffc8b1f30f0d61da35b31fa4ea8a640e65791e3af5b80e46caa5a98ccd7a3ca5"
+      },
+      "state": "preparing",
+      "target_digest": "3761de07dca83e4eb6314b9876f4eee15844559aa4ebf7645082fdbfebc6e8d0"
+    }
+  }
 }
